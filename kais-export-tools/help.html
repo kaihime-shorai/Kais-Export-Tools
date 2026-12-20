@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="only light">
 <title>Help &amp; FAQ — Kai's Export Tools</title>
-<meta name="description" content="How to use Kai's Export Tools for Shapes.inc — exporting chats, knowledge, memories, training pairs and profile config, plus the story reader and data viewer.">
+<meta name="description" content="How to use Kai's Export Tools for Shapes (shapessi.inc): exporting chats, shape settings, knowledge, memories and training pairs, plus the Story Reader and Data Viewer.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4c-3.6-2.5-8.4-3.3-12.8-2.5v21.9c4.4-.8 9.2 0 12.8 2.5 3.6-2.5 8.4-3.3 12.8-2.5V1.5C24.4.7 19.6 1.5 16 4Z' fill='%23a0713a'/%3E%3Cpath d='M16 4v21.9' stroke='%23f7f0e3' stroke-width='1.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -245,21 +245,20 @@
   <button class="plat-btn" id="platMobileBtn" type="button">📱 Mobile (Vivaldi)</button>
 </div>
 
-<!-- TEMPORARY BANNER (Dec 20): replace with the v1.3.6 release pages once the update is published -->
-<details class="about-note note-fold" style="margin-bottom:24px; border-left:4px solid #c44;" open>
-  <summary><strong>🚨 Exports not working right now? Read this</strong></summary>
-  <p>Shapes has moved to a new address, <strong>shapessi.inc</strong>, and the version currently on the Chrome Web Store can't run there, so exports (chat included) won't work for now.</p>
-  <p><strong>A fixed version (1.3.6) is in Google's review queue</strong> and will update automatically once approved. When it arrives, Chrome may switch the extension off and ask you to allow it on shapessi.inc: that's expected, just accept and it's back on.</p>
-  <p>The old legacy-address workaround most likely won't help in the meantime. The guide below describes the current store version and will be updated with 1.3.6.</p>
+<!-- 1.3.6: notes for people updating from an older version -->
+<details class="about-note note-fold" style="margin-bottom:24px; border-left:4px solid var(--page-accent);" open>
+  <summary><strong>🆕 Version 1.3.6: works with the new shapesSI site</strong></summary>
+  <p>Shapes moved to a new address, <strong>shapessi.inc</strong>, and redesigned its pages. Version 1.3.6 supports the new site: the chat exporter works again and every shape exporter has been rebuilt.</p>
+  <p><strong>After the update, Chrome may switch the extension off.</strong> That's expected: the extension now needs permission to run on shapessi.inc, and Chrome asks you first. Open the puzzle-piece (extensions) menu or <code>chrome://extensions</code>, find Kai's Export Tools and accept the new permission to turn it back on. It still only runs on Shapes pages and still never sends your data anywhere.</p>
+  <p>The old trick of using legacy addresses (<code>shapes.inc/SHAPE-NAME/profile</code> and so on) isn't needed any more. Everything now runs from the shape's normal settings pages.</p>
 </details>
-<!-- END TEMPORARY BANNER -->
 
 <div id="platDesktopContent">
 <nav class="toc">
   <div class="toc-title">Jump to</div>
   <a href="#quickstart">Quick start</a>
   <a href="#chat">Chat exporter</a>
-  <a href="#data">Data exporters</a>
+  <a href="#data">Shape exporters</a>
   <a href="#reading">Reader &amp; viewer</a>
   <a href="#privacy">Privacy</a>
   <a href="#faq">FAQ</a>
@@ -267,9 +266,9 @@
 </nav>
 
 <details class="about-note note-fold" style="margin-bottom:24px;">
-  <summary><strong>⚠️ Before you delete anything on Shapes.inc</strong></summary>
-  <p>Always open your downloaded export and check that everything you expected is actually in it. An export can only contain what the platform has loaded in your browser — if a chat wasn't fully scrolled, or a page wasn't captured, that content won't be in the file.</p>
-  <p><strong>Verify first, delete second.</strong> If something is missing, re-capture and compare again before removing anything — chats, memories, knowledge tabs, or a shape itself.</p>
+  <summary><strong>⚠️ Before you delete anything on Shapes</strong></summary>
+  <p>Always open your downloaded export and check that everything you expected is actually in it. An export can only contain what the platform has loaded in your browser. If a chat wasn't scrolled all the way back, or not every memory was loaded, that content won't be in the file.</p>
+  <p><strong>Verify first, delete second.</strong> If something is missing, export again and compare before removing anything: chats, memories, knowledge entries, or a shape itself.</p>
 </details>
 
 <section id="quickstart">
@@ -277,14 +276,15 @@
   <div class="card">
     <table>
       <tr><th>Button</th><th>What it does</th></tr>
-      <tr><td>Start Chat Exporter</td><td>Turns on chat capture on the current Shapes.inc tab. A small panel appears in the corner of the page.</td></tr>
-      <tr><td>Export Profile &amp; Config</td><td>Opens a panel that pulls the shape's profile and configuration into a <code>.json</code> file.</td></tr>
-      <tr><td>Export Knowledge Base</td><td>Captures the shape's knowledge base tabs into a <code>.json</code> export.</td></tr>
-      <tr><td>Export Long Term Memories</td><td>Captures long-term memories, page by page, into a <code>.json</code> export.</td></tr>
-      <tr><td>Export Training Pairs</td><td>Captures training pairs (your input + the shape's reply) into a <code>.json</code> export.</td></tr>
-      <tr><td>Open Story Reader</td><td>Opens the story reader — drop in a chat <code>.txt</code> export to read it as a formatted story.</td></tr>
-      <tr><td>Open Data Viewer</td><td>Opens the data viewer — drop in any <code>.json</code> export to browse it as clean, readable cards.</td></tr>
+      <tr><td>Start Chat Exporter</td><td>Turns on chat capture in the chat you have open. A small panel appears in the corner of the page.</td></tr>
+      <tr><td>Export Shape Settings</td><td>Saves the shape's profile, every part of its Soul (traits, tone, likes…), its instructions, voice and page settings as one <code>.json</code> file.</td></tr>
+      <tr><td>Export Knowledge Base</td><td>Saves every knowledge entry from every category, full text, with its trigger keys.</td></tr>
+      <tr><td>Export Memory Entries</td><td>Saves the shape's memories, full text, grouped by room, with dates and who was there.</td></tr>
+      <tr><td>Export Training Pairs</td><td>Saves every example chat from the shape's Soul section: the user's message and the shape's reply.</td></tr>
+      <tr><td>Open Story Reader</td><td>Opens the Story Reader. Choose a chat <code>.txt</code> export to read it as a book or as chat bubbles.</td></tr>
+      <tr><td>Open Data Viewer</td><td>Opens the Data Viewer. Choose any <code>.json</code> export to read it laid out properly.</td></tr>
     </table>
+    <p style="margin-top:14px;">The four shape exporters run from the shape's editor: on Shapes, go to <strong>Settings → Your shapes</strong> and click the shape. Tap <em>ⓘ What does each option capture?</em> in the extension menu for a quick reminder.</p>
   </div>
 </section>
 
@@ -292,31 +292,39 @@
   <h2><span class="num">2</span>Chat exporter</h2>
   <div class="card">
     <ol class="steps">
-      <li>Open the chat you want to save on <strong>talk.shapes.inc</strong>.</li>
-      <li>Click the extension icon, then <strong>Start Chat Exporter</strong>. <strong>The page will refresh itself — that's normal, don't worry.</strong> Refreshing lets the exporter hook in from the very start so it can capture everything, including the most recent messages. A capture panel then appears in the bottom-right corner.</li>
-      <li><strong>Scroll up</strong> through the chat to load older messages. Each batch that loads is captured automatically — the counter in the panel shows how many messages you have.</li>
-      <li>When you've reached as far back as you want, click <strong>Download Chat</strong>. You get a plain <code>.txt</code> transcript, oldest first.</li>
-      <li>Click <strong>Turn Off</strong> (or the ✖) when you're done — capture switches off completely, no reload needed.</li>
+      <li>Open the chat you want to save on <strong>shapessi.inc</strong>.</li>
+      <li>Click the extension icon, then <strong>Start Chat Exporter</strong>. <strong>The page refreshes itself. That's normal.</strong> It lets the exporter hook in from the start so it catches the newest messages too. A capture panel then appears in the bottom-right corner.</li>
+      <li><strong>Scroll up</strong> through the chat to load older messages. Each batch that loads is captured automatically, and the counter in the panel shows how many messages you have.</li>
+      <li>When you've gone back as far as you want, click <strong>📥 Download Chat</strong>. You get a plain <code>.txt</code> transcript, oldest first, named after the chat (for example <code>Lantern_Night_chat_history.txt</code>).</li>
+      <li>Click <strong>Turn Off</strong> (or the ✖) when you're done. Capture switches off completely, no reload needed.</li>
     </ol>
+    <p style="margin-top:12px;">The panel only collects messages from the chat you started it in. Other chats in the sidebar are ignored. Need more room? <strong>▾</strong> shrinks the panel to a small pill that keeps counting; click the pill to open it again.</p>
   </div>
 </section>
 
 <section id="data">
-  <h2><span class="num">3</span>Data exporters</h2>
+  <h2><span class="num">3</span>Shape exporters</h2>
   <div class="card">
-    <p>Each data exporter works the same way: open the relevant page for your shape on Shapes.inc, click the matching button in the extension popup, and a panel appears on the page.</p>
-    <p>For exporters with multiple pages or tabs, capture one section, then move to the next and capture again — the panel keeps a running count. When everything is captured, use the panel's download button to save the complete <code>.json</code> file.</p>
-    <p><strong>Expand everything before you capture.</strong> An exporter can only grab what the page has actually loaded and rendered — if a section is collapsed (folded-away lists, closed ▾ sections, "show more" links), open it first or that content won't be in your export.</p>
-    <p>Files are named after your shape (for example <code>kestrel_Knowledge_Complete_Export.json</code>) so exports from different shapes never get mixed up.</p>
+    <ol class="steps">
+      <li>On Shapes, go to <strong>Settings → Your shapes</strong> and click the shape you want to export.</li>
+      <li>Click the extension icon and choose the export (Settings, Knowledge Base, Memory Entries or Training Pairs).</li>
+      <li>The first time, the panel says <strong>↻ Load data</strong>. Click it: the page reloads once, opens the right section by itself, and the panel comes straight back. Nothing on your shape is changed.</li>
+      <li>Check the numbers in the panel, then click <strong>💾 Download</strong>.</li>
+    </ol>
+    <p style="margin-top:14px;"><strong>Shape Settings</strong> saves every field in one file, including main fields that are empty, so you can see what isn't filled in.</p>
+    <p><strong>Knowledge Base</strong> compares what it loaded with the count Shapes shows in the sidebar. If Shapes sent an entry shortened, the panel tells you. Open that entry on the page and the panel updates by itself, or export as it is (shortened entries are marked in the file).</p>
+    <p><strong>Memory Entries:</strong> Shapes loads memories a page at a time. Click <strong>Load more memories</strong> at the bottom of the page until the button disappears; the panel counts as you go. If you download before that, the file is marked <em>Partial</em> and the Data Viewer shows a warning. If a conversation filter is selected on the page, only that conversation is included.</p>
+    <p><strong>Training Pairs</strong> saves every example chat at once and checks the total against the count on the page.</p>
+    <p>You don't need to open collapsed sections or click "show more" first. The exporters copy the data the page has already loaded, not just what's visible on screen. Files are named after your shape, for example <code>Pip_Settings_Export.json</code>, <code>Pip_KnowledgeBase_Export.json</code>, <code>Pip_Memories_Complete_Export.json</code> and <code>Pip_TrainingPairs_Complete_Export.json</code>.</p>
   </div>
 </section>
 
 <section id="reading">
   <h2><span class="num">4</span>Reader &amp; viewer</h2>
   <div class="card">
-    <p><strong>Story Reader</strong> turns a chat <code>.txt</code> export into a story: per-speaker colors, timestamps, optional engine names, and command cleanup (<code>!wack</code>, <code>!sleep</code>, <code>!reset</code> can be kept, replaced with story text, or stripped).</p>
-    <p><strong>Data Viewer</strong> opens any <code>.json</code> export — knowledge base, memories, training pairs, or profile — and detects the format automatically. Markdown formatting like <code>**bold**</code>, <code>*italic*</code>, lists, headings, and links renders properly.</p>
-    <p>Both pages include search (<code>/</code> to focus, Enter to jump between matches), font-size controls, focus mode, four page themes, four reader themes, custom text colors with a low-contrast warning, and a brightness slider. <strong>Every setting is remembered</strong> between visits and shared between the two pages.</p>
+    <p><strong>Story Reader</strong> opens a chat <code>.txt</code> export. Read it as a <strong>Book</strong> or as chat <strong>Bubbles</strong>, in light or dark. Messages in a row from the same person are grouped, days are divided, and everyone gets their own colour and initials. In Bubbles, pick yourself under <strong>Me</strong> to put your messages on the right; it's remembered for that chat. The <strong>Display</strong> menu sets the theme, text size, times, model names, and whether <code>!wack</code>, <code>!sleep</code> and <code>!reset</code> show as a note, are hidden, or stay as typed. <strong>Find</strong> jumps between matches, and <strong>Save as text</strong> gives you a cleaned-up transcript.</p>
+    <p><strong>Data Viewer</strong> opens any <code>.json</code> export, including files from older versions, and works out what kind it is. Settings show short values in a tidy table, long text folded behind <em>Show all</em>, and empty fields listed in one line. Knowledge shows trigger keys as tags and warns on shortened entries. Memories are grouped by month, with a room picker, newest or oldest first, and a warning on partial exports. Search covers the whole file (press <code>/</code> to jump into it, Enter for the next match), and everything has a copy button.</p>
+    <p>Both pages have five themes (Cozy Cafe light and dark, Midnight Library, Clean Studio, Forest Study) and adjustable text size. Your choices are remembered and shared between the two pages. Big files open quickly and load more as you scroll. The fonts are built in, so both pages work fully offline.</p>
   </div>
 </section>
 
@@ -324,7 +332,7 @@
   <h2><span class="num">5</span>Privacy</h2>
   <div class="card">
     <p><strong>Everything stays on your computer.</strong> Captured chats and exports live only in the page's memory until you download them. Settings are stored in your browser's local storage. There is no account, no server, no analytics, and nothing you export is ever sent anywhere.</p>
-    <p>The extension only runs on <code>shapes.inc</code> and <code>talk.shapes.inc</code>, and only when you click a button. The reader, viewer, and this help page work fully offline once loaded.</p>
+    <p>The extension only runs on Shapes pages (<code>shapessi.inc</code>, plus the older <code>shapes.inc</code> and <code>talk.shapes.inc</code> addresses), and only when you click a button. It copies what the page has already loaded and makes no requests of its own.</p>
   </div>
 </section>
 
@@ -332,40 +340,60 @@
   <h2><span class="num">6</span>FAQ</h2>
   <div class="card">
     <details>
+      <summary>Chrome turned the extension off after it updated. Is something wrong?</summary>
+      <div class="answer"><p>No. Version 1.3.6 needs permission to run on <code>shapessi.inc</code>, Shapes' new address, and Chrome switches an extension off until you approve a new permission. Open the extensions menu (puzzle piece) or <code>chrome://extensions</code>, find Kai's Export Tools and accept the permission. Everything works again straight away.</p></div>
+    </details>
+    <details>
       <summary>Where do my downloads go?</summary>
       <div class="answer"><p>Wherever your browser normally saves downloads (usually your <code>Downloads</code> folder). The extension never moves or uploads them anywhere else.</p></div>
     </details>
     <details>
-      <summary>Why didn't my export grab everything on the page?</summary>
-      <div class="answer"><p>Check for <strong>collapsed sections</strong> first — anything folded away behind a ▾ arrow or "show more" link isn't loaded into the page, so the exporter can't see it. Expand every section, then capture again. Also make sure you captured <strong>every page or tab</strong> of the section (the panel's running count should match what you expect) before downloading.</p></div>
+      <summary>What does "Load data" do? Is it safe?</summary>
+      <div class="answer"><p>It reloads the shape's settings page with capture switched on, so the exporter can copy the data as the page loads it. Then the panel reopens by itself. It doesn't change anything on your shape and doesn't send anything anywhere. Closing the panel with ✖ switches capture off again.</p></div>
     </details>
     <details>
-      <summary>The chat capture counter says 0 — what's wrong?</summary>
-      <div class="answer"><p>Usually, nothing yet — the counter only climbs as message history loads. After the automatic refresh, whatever is currently visible in the chat is captured straight away, and scrolling up loads (and captures) older batches.</p><p>If it's still 0 after the refresh <em>and</em> some scrolling, then either the chat room is genuinely empty, or something on the platform's side has changed and the exporter can't read it — please report that (see below) so it can be fixed.</p></div>
+      <summary>My memories file says "Partial". What happened?</summary>
+      <div class="answer"><p>Not every memory had been loaded on the page when you downloaded. Run the memory exporter again, click <strong>Load more memories</strong> at the bottom of the page until the button disappears, then download. The panel shows when everything is loaded.</p></div>
+    </details>
+    <details>
+      <summary>The panel says a knowledge entry was "shortened by the site".</summary>
+      <div class="answer"><p>Shapes sometimes sends a long entry cut short until you open it. Click that entry on the page to open it; the panel picks up the full text by itself. If you export anyway, the entry is marked as shortened in the file and the Data Viewer flags it in red.</p></div>
+    </details>
+    <details>
+      <summary>The panel's count doesn't match what Shapes shows.</summary>
+      <div class="answer"><p>Press <strong>↻ Reload</strong> in the panel to load the data again. If the numbers still differ, please report it (see below) so it can be fixed.</p></div>
+    </details>
+    <details>
+      <summary>The chat capture counter says 0. What's wrong?</summary>
+      <div class="answer"><p>Usually nothing yet. After the automatic refresh, the newest messages are captured straight away, and scrolling up loads (and captures) older ones. If it's still 0 after the refresh <em>and</em> some scrolling, either the chat is empty or something has changed on the platform. Please report that (see below).</p></div>
     </details>
     <details>
       <summary>Do I need to turn the chat exporter off?</summary>
-      <div class="answer"><p>It's good practice. <strong>Turn Off</strong> unhooks the capture completely. If you forget, it stays off for other sites — it only ever runs on Shapes.inc — but it will reactivate the next time you reload a Shapes.inc chat page.</p></div>
+      <div class="answer"><p>It's good practice. <strong>Turn Off</strong> unhooks capture completely. If you forget, it never runs anywhere except Shapes, but it switches on again the next time you reload a Shapes chat.</p></div>
+    </details>
+    <details>
+      <summary>Do my old export files still open?</summary>
+      <div class="answer"><p>Yes. The Data Viewer and Story Reader open files from earlier versions of the extension as well as new ones.</p></div>
     </details>
     <details>
       <summary>Does this work in both Chrome and Edge?</summary>
-      <div class="answer"><p>Yes — it's a Manifest V3 extension, tested in both. Any Chromium-based browser that supports MV3 extensions should work.</p></div>
+      <div class="answer"><p>Yes. It's a Manifest V3 extension, so any up-to-date Chromium-based browser that supports extensions should work.</p></div>
     </details>
     <details>
-      <summary>My reader/viewer theme reset — why?</summary>
-      <div class="answer"><p>Settings are kept in local storage. Clearing your browser's site data for extension pages resets them. Themes, colors, font size, and brightness otherwise persist indefinitely.</p></div>
+      <summary>My reader/viewer theme reset. Why?</summary>
+      <div class="answer"><p>Settings are kept in your browser's local storage. Clearing site data for extension pages resets them; otherwise your theme, text size and reader style stay as you left them.</p></div>
     </details>
     <details>
       <summary>Can I delete my chat / memories / shape after exporting?</summary>
-      <div class="answer"><p>Only after you've opened the downloaded file and personally confirmed everything you care about is in it. Exports contain only what the platform loaded in your browser while capturing — incomplete scrolling or a skipped page means missing content. The extension can't recover anything deleted on Shapes.inc, so verify first, delete second.</p></div>
+      <div class="answer"><p>Only after you've opened the downloaded file and confirmed everything you care about is in it. The extension can't recover anything deleted on Shapes, so verify first, delete second.</p></div>
     </details>
     <details>
-      <summary>The viewer didn't recognize my file.</summary>
-      <div class="answer"><p>Make sure it's a <code>.json</code> file produced by this extension's exporters. Files edited by hand can break the expected structure — if in doubt, re-export.</p></div>
+      <summary>The viewer didn't recognise my file.</summary>
+      <div class="answer"><p>Make sure it's a <code>.json</code> file from this extension's exporters (chat <code>.txt</code> files go in the Story Reader). Files edited by hand can break the structure; if in doubt, export again.</p></div>
     </details>
     <details>
       <summary>Does it work on mobile / Android?</summary>
-      <div class="answer"><p>Yes — on <strong>Vivaldi Browser for Android</strong>. Switch this page to the <strong>📱 Mobile</strong> view (buttons at the top) for the full mobile guide, and see the short <a href="vivaldi-setup.html">picture guide to making Vivaldi feel like a regular mobile browser</a> (hiding its tab and navigation bars).</p></div>
+      <div class="answer"><p>Yes, on <strong>Vivaldi Browser for Android</strong>. Switch this page to the <strong>📱 Mobile</strong> view (buttons at the top) for the mobile guide, and see the short <a href="vivaldi-setup.html">picture guide to making Vivaldi feel like a regular mobile browser</a>.</p></div>
     </details>
   </div>
 </section>
@@ -373,19 +401,19 @@
 <section id="issues">
   <h2><span class="num">7</span>Report an issue</h2>
   <div class="about-note" style="margin-bottom:20px;">
-    <p><strong>A quick note from Kaihime:</strong> I'm not a professional developer — I'm a Shapes.inc user who built these tools because I wanted to help other shape users keep the chats and data that matter to them. Things may occasionally break when the platform changes; when they do, tell me and I'll do my best to fix them.</p>
+    <p><strong>A quick note from Kaihime:</strong> I'm not a professional developer. I'm a Shapes user who built these tools because I wanted to help other shape users keep the chats and data that matter to them. Things may break when the platform changes; when they do, tell me and I'll do my best to fix them.</p>
   </div>
   <div class="card">
     <p class="contact-lead"><strong>Questions, ideas, or something broken?</strong></p>
     <div class="contact-line">
       <div class="contact-row"><button class="copy-email" type="button">📧 Tap to copy my email address</button></div>
-      <div class="contact-row">💬 Message <strong>@shorai</strong> on Shapes.inc</div>
-      <div class="contact-row">🚪 Join the Shapes.inc help room for the extension: <a href="https://talk.shapes.inc/join/2df43177-b5e0-43af-a10b-4c39bf155390" target="_blank" rel="noopener">here</a></div>
+      <div class="contact-row">💬 Message <strong>@shorai</strong> on Shapes</div>
+      <div class="contact-row">🚪 Join the Shapes help room for the extension: <a href="https://talk.shapes.inc/join/2df43177-b5e0-43af-a10b-4c39bf155390" target="_blank" rel="noopener">here</a></div>
     </div>
-    <p>It helps a lot if you include: which button or page you were using, what you expected, what happened instead, whether you're on desktop or mobile (and which browser), and — if it's a display problem — a screenshot. Please don't include private export contents unless you're comfortable sharing them.</p>
+    <p>It helps a lot if you include: which button or page you were using, what you expected, what happened instead, whether you're on desktop or mobile (and which browser), the version number shown in the extension menu, and, for display problems, a screenshot. Please don't include private export contents unless you're comfortable sharing them.</p>
   </div>
   <div class="about-note kofi-note">
-    <p>☕ <strong>Like the extension?</strong> You can <a href="https://ko-fi.com/shorai" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a> — or just shout it out on Shapes.inc. Support in any amount (or none — a kind word counts just as much) keeps it going 💛</p>
+    <p>☕ <strong>Like the extension?</strong> You can <a href="https://ko-fi.com/shorai" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>, or just shout it out on Shapes. Support in any amount (or none, a kind word counts just as much) keeps it going 💛</p>
   </div>
 </section>
 
@@ -397,7 +425,7 @@
   <div class="toc-links">
     <a href="#m-quickstart">Quick start</a>
     <a href="#m-chat">Chat exporter</a>
-    <a href="#m-data">Data exporters</a>
+    <a href="#m-data">Shape exporters</a>
     <a href="#m-reading">Reader &amp; viewer</a>
     <a href="#m-privacy">Privacy</a>
     <a href="#m-faq">FAQ</a>
@@ -406,36 +434,36 @@
 </details>
 
 <details class="about-note note-fold" style="margin-bottom:12px;">
-  <summary><strong>📱 Mobile — the honest version</strong></summary>
+  <summary><strong>📱 Mobile, the honest version</strong></summary>
   <p>Built and tested for <strong>Vivaldi Browser on Android</strong>.</p>
-  <p><strong>Lemur</strong> can also run it, but its keyboard covers the chat input box (their team won't fix it) — fine for popping in to export, frustrating for actually chatting.</p>
-  <p><strong>Quetta</strong> loads it but displays and behaves weirdly — not recommended.</p>
-  <p>Everything works, but mobile browsers give extensions far less room than desktop, so it won't feel as polished — and it's only been tested on a small number of phones. If something looks off on yours, please tell me (see <em>Report an issue</em>).</p>
+  <p><strong>Lemur</strong> can also run it, but its keyboard covers the chat input box (their team won't fix it). Fine for popping in to export, frustrating for actually chatting.</p>
+  <p><strong>Quetta</strong> loads it but displays and behaves strangely, so it isn't recommended.</p>
+  <p>Everything works, but mobile browsers give extensions far less room than desktop, so it won't feel as polished, and it's only been tested on a small number of phones. If something looks off on yours, please tell me (see <em>Report an issue</em>).</p>
 </details>
 
 <div class="about-note" style="margin-bottom:12px; border-left:4px solid var(--page-accent);">
-  <p><strong>🆕 New to Vivaldi?</strong> Out of the box it shows extra bars (tab bar, navigation bar) that eat up screen space. Hiding them takes about two minutes and makes it feel like a regular mobile browser — follow the short <a href="vivaldi-setup.html">picture guide</a> and you're set.</p>
+  <p><strong>🆕 New to Vivaldi?</strong> Out of the box it shows extra bars (tab bar, navigation bar) that eat up screen space. Hiding them takes about two minutes and makes it feel like a regular mobile browser. Follow the short <a href="vivaldi-setup.html">picture guide</a> and you're set.</p>
 </div>
 
 <details class="about-note note-fold" style="margin-bottom:24px;">
-  <summary><strong>⚠️ Before you delete anything on Shapes.inc</strong></summary>
-  <p>Always open your downloaded export and check that everything you expected is actually in it. An export can only contain what the platform has loaded in your browser — if a chat wasn't fully scrolled, or a page wasn't captured, that content won't be in the file.</p>
-  <p><strong>Verify first, delete second.</strong> If something is missing, re-capture and compare again before removing anything — chats, memories, knowledge tabs, or a shape itself.</p>
+  <summary><strong>⚠️ Before you delete anything on Shapes</strong></summary>
+  <p>Always open your downloaded export and check that everything you expected is actually in it. An export can only contain what the platform has loaded in your browser. If a chat wasn't scrolled all the way back, or not every memory was loaded, that content won't be in the file.</p>
+  <p><strong>Verify first, delete second.</strong> If something is missing, export again and compare before removing anything: chats, memories, knowledge entries, or a shape itself.</p>
 </details>
 
 <section id="m-quickstart">
   <h2><span class="num">1</span>Quick start</h2>
   <div class="card">
-    <p>The extension menu opens as its <strong>own page</strong> — open it from Vivaldi's menu under <strong>Extensions</strong>. Tap any export option there, then <strong>switch back to your Shapes.inc tab</strong>: the export panel is waiting at the bottom of the page. <em>Tip:</em> hiding Vivaldi's navigation bar and tab bar gives everything much more room and makes it feel like a regular app — <a href="vivaldi-setup.html">here's a short picture guide</a>.</p>
+    <p>Open the extension menu from Vivaldi's menu under <strong>Extensions</strong>. Tap an export option, then <strong>tap outside the menu</strong> (or switch back to your Shapes tab): the export panel is waiting at the bottom of the page. Panels have a <strong>▾</strong> button that shrinks them to a small pill, so you can use the page underneath. Tap the pill to open the panel again.</p>
     <table>
       <tr><th>Button</th><th>What it does</th></tr>
-      <tr><td>Start Chat Exporter</td><td>Turns on chat capture on the current Shapes.inc tab. A small panel appears at the bottom of the page.</td></tr>
-      <tr><td>Export Profile &amp; Config</td><td>Opens a panel that pulls the shape's profile and configuration into a <code>.json</code> file.</td></tr>
-      <tr><td>Export Knowledge Base</td><td>Captures the shape's knowledge base tabs into a <code>.json</code> export.</td></tr>
-      <tr><td>Export Long Term Memories</td><td>Captures long-term memories, page by page, into a <code>.json</code> export.</td></tr>
-      <tr><td>Export Training Pairs</td><td>Captures training pairs (your input + the shape's reply) into a <code>.json</code> export.</td></tr>
-      <tr><td>Open Story Reader</td><td>Opens the story reader — drop in a chat <code>.txt</code> export to read it as a formatted story.</td></tr>
-      <tr><td>Open Data Viewer</td><td>Opens the data viewer — drop in any <code>.json</code> export to browse it as clean, readable cards.</td></tr>
+      <tr><td>Start Chat Exporter</td><td>Turns on chat capture in the chat you have open. A panel appears at the bottom of the page.</td></tr>
+      <tr><td>Export Shape Settings</td><td>Saves the shape's profile, every part of its Soul, its instructions, voice and page settings as one <code>.json</code> file.</td></tr>
+      <tr><td>Export Knowledge Base</td><td>Saves every knowledge entry from every category, with its trigger keys.</td></tr>
+      <tr><td>Export Memory Entries</td><td>Saves the shape's memories, grouped by room, with dates and who was there.</td></tr>
+      <tr><td>Export Training Pairs</td><td>Saves every example chat from the shape's Soul section.</td></tr>
+      <tr><td>Open Story Reader</td><td>Choose a chat <code>.txt</code> export to read it as a book or as chat bubbles.</td></tr>
+      <tr><td>Open Data Viewer</td><td>Choose any <code>.json</code> export to read it laid out properly.</td></tr>
     </table>
   </div>
 </section>
@@ -444,34 +472,38 @@
   <h2><span class="num">2</span>Chat exporter</h2>
   <div class="card">
     <ol class="steps">
-      <li>Open the chat you want to save on <strong>talk.shapes.inc</strong> in Vivaldi.</li>
-      <li>Open the extension menu, then tap <strong>Start Chat Exporter</strong>. <strong>The page will refresh itself — that's normal, don't worry.</strong> Refreshing lets the exporter hook in from the very start so it can capture everything, including the most recent messages.</li>
-      <li>After you tap, <strong>switch back to the chat tab</strong>. The capture panel appears at the <strong>bottom of the page</strong>, leaving the right edge free so you can still scroll the chat.</li>
-      <li><strong>Scroll up</strong> through the chat to load older messages. Each batch that loads is captured automatically — the counter in the panel shows how many messages you have.</li>
-      <li>When you've reached as far back as you want, tap <strong>Download Chat</strong>. You get a plain <code>.txt</code> transcript, oldest first — find it in Vivaldi's download manager or your phone's file manager (the exact spot varies by phone).</li>
-      <li>Tap <strong>Turn Off</strong> (or the ✖) when you're done — capture switches off completely, no reload needed.</li>
+      <li>Open the chat you want to save on <strong>shapessi.inc</strong> in Vivaldi.</li>
+      <li>Open the extension menu and tap <strong>Start Chat Exporter</strong>, then tap outside the menu. The capture panel appears at the bottom of the page. <strong>On phones the page doesn't refresh</strong> (refreshing a chat on Shapes' mobile site can bounce you into the shapesSI app).</li>
+      <li>To catch the newest messages: tap <strong>▾</strong> to shrink the panel, go back to your chats, open <strong>any other chat</strong>, then come back to <strong>this one</strong>. The count on the little pill jumps when the newest messages are caught.</li>
+      <li><strong>Scroll up</strong> to load older messages. Each batch is captured automatically and the pill keeps counting.</li>
+      <li>Tap the pill to open the panel and tap <strong>📥 Download Chat</strong>. You get a <code>.txt</code> transcript, oldest first, named after the chat. Find it in Vivaldi's downloads or your phone's file manager.</li>
+      <li>Tap <strong>Turn Off</strong> (or the ✖) when you're done.</li>
     </ol>
   </div>
 </section>
 
 <section id="m-data">
-  <h2><span class="num">3</span>Data exporters</h2>
+  <h2><span class="num">3</span>Shape exporters</h2>
   <div class="card">
-    <p>Each data exporter works the same way: open the relevant page for your shape on Shapes.inc, tap the matching button in the extension menu, switch back to the Shapes.inc tab, and a panel appears at the <strong>bottom of the page</strong> (not the bottom-right corner like on desktop).</p>
-    <p>Panels on mobile have a <strong>single zoom button</strong> instead of the desktop A−/A+ pair — zoom in to read the panel, zoom back out to move around the page.</p>
-    <p>If you get a warning that you're on the wrong page, it appears <strong>inside the extension menu</strong>, not as a pop-up: open the correct page from the Shapes.inc sidebar in a new tab, then run the export again there.</p>
-    <p>For exporters with multiple pages or tabs, capture one section, then move to the next and capture again — the panel keeps a running count. When everything is captured, use the panel's download button to save the complete <code>.json</code> file.</p>
-    <p><strong>Expand everything before you capture.</strong> An exporter can only grab what the page has actually loaded — if a section is collapsed (folded-away lists, closed ▾ sections, "show more" links), tap to open it first or that content won't be in your export.</p>
-    <p>Files are named after your shape (for example <code>kestrel_Knowledge_Complete_Export.json</code>) so exports from different shapes never get mixed up.</p>
+    <ol class="steps">
+      <li>On Shapes, go to <strong>Settings → Your shapes</strong> and tap the shape you want to export.</li>
+      <li>Open the extension menu, tap the export you want, then tap outside the menu. The panel is at the bottom of the page.</li>
+      <li>The first time, the panel says <strong>↻ Load data</strong>. Tap it: the page reloads once, opens the right section, and the panel comes straight back. Nothing on your shape is changed.</li>
+      <li>Check the numbers in the panel, then tap <strong>💾 Download</strong>.</li>
+    </ol>
+    <p style="margin-top:14px;"><strong>Memory Entries:</strong> Shapes loads memories a page at a time. Tap <strong>▾</strong> to shrink the panel first so you can reach the page, then tap <strong>Load more memories</strong> at the bottom of the page until the button disappears. The pill counts as you go. Tap the pill and download. If you download before every memory is loaded, the file is marked <em>Partial</em>.</p>
+    <p><strong>Knowledge Base:</strong> if the panel says Shapes sent an entry shortened, open that entry on the page and the panel updates by itself.</p>
+    <p>Panels on phones have a single zoom button instead of the desktop A−/A+ pair. If you get a warning that you're on the wrong page, it appears <strong>inside the extension menu</strong>: open the shape from <strong>Settings → Your shapes</strong>, then run the export again.</p>
+    <p>You don't need to open collapsed sections first. The exporters copy the data the page has loaded, not just what's on screen. Files are named after your shape, for example <code>Pip_Settings_Export.json</code>.</p>
   </div>
 </section>
 
 <section id="m-reading">
   <h2><span class="num">4</span>Reader &amp; viewer</h2>
   <div class="card">
-    <p><strong>Story Reader</strong> turns a chat <code>.txt</code> export into a story: per-speaker colors, timestamps, optional engine names, and command cleanup (<code>!wack</code>, <code>!sleep</code>, <code>!reset</code> can be kept, replaced with story text, or stripped).</p>
-    <p><strong>Data Viewer</strong> opens any <code>.json</code> export — knowledge base, memories, training pairs, or profile — and detects the format automatically. Markdown formatting like <code>**bold**</code>, <code>*italic*</code>, lists, headings, and links renders properly.</p>
-    <p>Both pages include search, font-size controls, four page themes, four reader themes, custom text colors with a low-contrast warning (plus a reset-to-defaults button), a brightness slider, and a ☀️/🌙 Cozy Cafe light/dark toggle. <strong>Every setting is remembered</strong> between visits and shared between the two pages.</p>
+    <p><strong>Story Reader</strong> opens a chat <code>.txt</code> export. Read it as a <strong>Book</strong> or as chat <strong>Bubbles</strong>, in light or dark. Messages in a row from the same person are grouped, and everyone gets their own colour and initials. In Bubbles, pick yourself under <strong>Me</strong> to put your messages on the right. <strong>Display</strong> holds the theme, text size and what to show; <strong>Find</strong> searches the chat.</p>
+    <p><strong>Data Viewer</strong> opens any <code>.json</code> export, old or new. On a phone, sections and rooms are picked from a dropdown, short settings sit in a neat list, and long text is folded behind <em>Show all</em>. Search covers the whole file. The <strong>⋯</strong> menu has the theme, text size, copy, save as text and print.</p>
+    <p>Both pages have five themes, including Cozy Cafe light and dark. Your choices are remembered and the pages work offline.</p>
   </div>
 </section>
 
@@ -479,7 +511,7 @@
   <h2><span class="num">5</span>Privacy</h2>
   <div class="card">
     <p><strong>Everything stays on your phone.</strong> Captured chats and exports live only in the page's memory until you download them. Settings are stored in your browser's local storage on your own phone. There is no account, no server, no analytics, and nothing you export is ever sent anywhere.</p>
-    <p>The extension only runs on <code>shapes.inc</code> and <code>talk.shapes.inc</code>, and only when you tap a button. The reader, viewer, and this help page work fully offline once loaded.</p>
+    <p>The extension only runs on Shapes pages (<code>shapessi.inc</code>, plus the older <code>shapes.inc</code> and <code>talk.shapes.inc</code>), and only when you tap a button.</p>
   </div>
 </section>
 
@@ -487,40 +519,44 @@
   <h2><span class="num">6</span>FAQ</h2>
   <div class="card">
     <details>
-      <summary>Which mobile browser do I need?</summary>
-      <div class="answer"><p><strong>Vivaldi Browser</strong> on Android — it's what mobile support is built and tested on. Lemur Browser can also run it, but Lemur has a keyboard bug that covers the chat input box (and they've said they won't fix it), so it's only practical if you're popping in purely to export. Quetta can load the extension but displays and behaves weirdly, so we don't recommend it. Mobile Chrome and Safari can't run extensions like this at all.</p></div>
+      <summary>The extension stopped working after it updated.</summary>
+      <div class="answer"><p>Version 1.3.6 needs permission to run on <code>shapessi.inc</code>, Shapes' new address, and the browser switches an extension off until you approve that. In Vivaldi, open the menu, go to <strong>Extensions</strong>, find Kai's Export Tools and accept or re-enable it.</p></div>
     </details>
     <details>
-      <summary>Why do the colours look different on mobile?</summary>
-      <div class="answer"><p>Every part of the extension follows your browser's light/dark mode until you touch a ☀️/🌙 toggle — then it remembers your choice. There are two independent toggles: one in the extension menu (which also sets the export panels on the page), and one at the top of the reader/viewer/help pages. So you can read in dark while exporting in light, or vice versa. (On Lemur, the menu is always dark when Lemur is in dark mode — the browser forces it.)</p></div>
+      <summary>Which mobile browser do I need?</summary>
+      <div class="answer"><p><strong>Vivaldi Browser</strong> on Android; it's what mobile support is built and tested on. Lemur can also run it, but its keyboard covers the chat input box. Quetta loads it but behaves strangely. Mobile Chrome and Safari can't run extensions like this at all.</p></div>
+    </details>
+    <details>
+      <summary>The panel covers the page and I can't reach a button.</summary>
+      <div class="answer"><p>Tap <strong>▾</strong> at the top of the panel. It shrinks to a small pill in the corner that keeps counting. Tap the pill to bring the panel back.</p></div>
     </details>
     <details>
       <summary>I tapped an export option and nothing happened?</summary>
-      <div class="answer"><p>It probably did — the menu opens as its own page on mobile, so the result is on your Shapes.inc tab. Switch back to it: the export panel will be waiting at the bottom of the page.</p></div>
+      <div class="answer"><p>It probably did: the panel is on the Shapes page behind the menu. Tap outside the menu (or switch back to your Shapes tab) and it's waiting at the bottom of the page.</p></div>
     </details>
     <details>
-      <summary>How do I open the extension menu on mobile?</summary>
-      <div class="answer"><p>In Vivaldi, open the browser's own menu and look under <strong>Extensions</strong> — tap Kai's Export Tools and the menu opens as its own page. Hiding Vivaldi's navigation bar and tab bar gives everything more room — see the <a href="vivaldi-setup.html">picture guide</a>.</p></div>
+      <summary>The chat counter isn't going up.</summary>
+      <div class="answer"><p>On phones, the newest messages are caught when you leave the chat and come back: shrink the panel with ▾, open any other chat, then return to this one. Scrolling up captures older messages. If it still stays at 0, please report it (see below).</p></div>
     </details>
     <details>
-      <summary>The chat capture counter says 0 — what's wrong?</summary>
-      <div class="answer"><p>First make sure you've switched back to the chat tab and are looking at the chat page itself — the panel with the counter sits at the bottom of the page. The counter only climbs as message history loads: after the automatic refresh, whatever is currently visible is captured straight away, and scrolling up loads (and captures) older batches.</p><p>If it's still 0 after the refresh <em>and</em> some scrolling, then either the chat room is genuinely empty, or something on the platform's side has changed and the exporter can't read it — please report that (see below) so it can be fixed.</p></div>
+      <summary>My memories file says "Partial".</summary>
+      <div class="answer"><p>Not every memory had been loaded. Run the memory exporter again, shrink the panel with ▾, tap <strong>Load more memories</strong> on the page until the button disappears, then download.</p></div>
+    </details>
+    <details>
+      <summary>Why do the colours look different on mobile?</summary>
+      <div class="answer"><p>The extension follows your browser's light or dark mode until you pick a theme yourself, then it remembers your choice. The extension menu (which also sets the export panels) and the reader and viewer pages each have their own setting.</p></div>
     </details>
     <details>
       <summary>Where did my export download to?</summary>
-      <div class="answer"><p>Into Vivaldi's downloads — check Vivaldi's download manager (in its menu) or your phone's file manager; the exact location varies by phone. From there you can share or move the file, then open it in the Story Reader or Data Viewer.</p></div>
-    </details>
-    <details>
-      <summary>Why didn't my export grab everything on the page?</summary>
-      <div class="answer"><p>Check for <strong>collapsed sections</strong> first — anything folded away behind a ▾ arrow or "show more" link isn't loaded into the page, so the exporter can't see it. Tap to expand every section, then capture again. Also make sure you captured <strong>every page or tab</strong> of the section (the panel's running count should match what you expect) before downloading.</p></div>
+      <div class="answer"><p>Into Vivaldi's downloads: check Vivaldi's download manager (in its menu) or your phone's file manager. From there you can open it in the Story Reader or Data Viewer.</p></div>
     </details>
     <details>
       <summary>Can I delete my chat / memories / shape after exporting?</summary>
-      <div class="answer"><p>Only after you've opened the downloaded file and personally confirmed everything you care about is in it. Exports contain only what the platform loaded in your browser while capturing — incomplete scrolling or a skipped page means missing content. The extension can't recover anything deleted on Shapes.inc, so verify first, delete second.</p></div>
+      <div class="answer"><p>Only after you've opened the downloaded file and confirmed everything you care about is in it. The extension can't recover anything deleted on Shapes, so verify first, delete second.</p></div>
     </details>
     <details>
-      <summary>The viewer didn't recognize my file.</summary>
-      <div class="answer"><p>Make sure it's a <code>.json</code> file produced by this extension's exporters. Files edited by hand can break the expected structure — if in doubt, re-export.</p></div>
+      <summary>The viewer didn't recognise my file.</summary>
+      <div class="answer"><p>Make sure it's a <code>.json</code> file from this extension's exporters (chat <code>.txt</code> files go in the Story Reader). If in doubt, export again.</p></div>
     </details>
   </div>
 </section>
@@ -528,19 +564,19 @@
 <section id="m-issues">
   <h2><span class="num">7</span>Report an issue</h2>
   <div class="about-note" style="margin-bottom:20px;">
-    <p><strong>A quick note from Kaihime:</strong> I'm not a professional developer — I'm a Shapes.inc user who built these tools because I wanted to help other shape users keep the chats and data that matter to them. Mobile was especially hard: mobile browsers restrict what extensions can do, and I could only test on a very small number of phones — so if something's broken on yours, please tell me and I'll do my best to fix it.</p>
+    <p><strong>A quick note from Kaihime:</strong> I'm not a professional developer. I'm a Shapes user who built these tools because I wanted to help other shape users keep the chats and data that matter to them. Mobile was especially hard: mobile browsers restrict what extensions can do, and I could only test on a few phones. If something's broken on yours, please tell me and I'll do my best to fix it.</p>
   </div>
   <div class="card">
     <p class="contact-lead"><strong>Questions, ideas, or something broken?</strong></p>
     <div class="contact-line">
       <div class="contact-row"><button class="copy-email" type="button">📧 Tap to copy my email address</button></div>
-      <div class="contact-row">💬 Message <strong>@shorai</strong> on Shapes.inc</div>
-      <div class="contact-row">🚪 Join the Shapes.inc help room for the extension: <a href="https://talk.shapes.inc/join/2df43177-b5e0-43af-a10b-4c39bf155390" target="_blank" rel="noopener">here</a></div>
+      <div class="contact-row">💬 Message <strong>@shorai</strong> on Shapes</div>
+      <div class="contact-row">🚪 Join the Shapes help room for the extension: <a href="https://talk.shapes.inc/join/2df43177-b5e0-43af-a10b-4c39bf155390" target="_blank" rel="noopener">here</a></div>
     </div>
-    <p>It helps a lot if you include: which button or page you were using, what you expected, what happened instead, your phone and Vivaldi version, and — if it's a display problem — a screenshot. Please don't include private export contents unless you're comfortable sharing them.</p>
+    <p>It helps a lot if you include: which button or page you were using, what you expected, what happened instead, your phone and Vivaldi version, the version number shown in the extension menu, and, for display problems, a screenshot. Please don't include private export contents unless you're comfortable sharing them.</p>
   </div>
   <div class="about-note kofi-note">
-    <p>☕ <strong>Like the extension?</strong> You can <a href="https://ko-fi.com/shorai" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a> — or just shout it out on Shapes.inc. Support in any amount (or none — a kind word counts just as much) keeps it going 💛</p>
+    <p>☕ <strong>Like the extension?</strong> You can <a href="https://ko-fi.com/shorai" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>, or just shout it out on Shapes. Support in any amount (or none, a kind word counts just as much) keeps it going 💛</p>
   </div>
 </section>
 </div>
